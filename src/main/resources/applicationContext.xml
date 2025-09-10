@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context ">
+
+    <!--开启属性注解支持-->
+    <context:annotation-config />
+    <!--使用context命名空间，在配置文件中开启相应的注解处理器-->
+    <context:component-scan base-package="com.its" />
+
+    <!--将指定类配置给Spring，让Spring创建HelloSpring对象的实例-->
+    <bean id="helloSpring" class="com.its.HelloSpring">
+        <!--为userName属性赋值-->
+        <property name="userName" value="张三"></property>
+    </bean>
+
+    <bean id="userDao" class="com.its.dao.UserDaoImpl"></bean>
+    <bean id="userService" class="com.its.service.UserServiceImpl">
+        <property name="userDao" ref="userDao"></property>
+    </bean>
+</beans>
