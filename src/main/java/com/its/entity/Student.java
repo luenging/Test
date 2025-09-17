@@ -1,16 +1,19 @@
 package com.its.entity;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-@Component("Student")
+@Component("student")
+@Scope("singleton")
 public class Student {
-    /*public String class_no = "三班";*/
-    /*@Value("一班")//无set方法*/
-    public  String class_no;
+    @Value("重师")
+    private String school;
 
-    @Value("一班")//有set方法
-    public void setClass_no(String class_no) {
-        this.class_no = class_no;
-    }
+    public String getSchool() {return school;}
+    public void setSchool(String school) {this.school = school;}
+
+    public String toString() {return "school=" + school;}
 }
